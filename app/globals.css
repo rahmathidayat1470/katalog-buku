@@ -61,3 +61,63 @@ h1 {
 .kartu:hover {
   border-color: #1e3a5f;
 }
+
+/* ---------- tabel ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #d9e2ec;
+  text-align: left;
+}
+
+th {
+  background: #e4ebf2;
+}
+
+.angka {
+  text-align: right;
+}
+
+/* ---------- tombol dan tautan aksi ---------- */
+.tombol {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1e3a5f;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tombol-abu {
+  background: #9aa5b1;
+}
+
+.atas-tabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.atas-tabel h1 {
+  margin: 0;
+}
+
+/* ---------- kotak pencarian ---------- */
+.cari {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #bcccdc;
+  border-radius: 6px;
+  font-size: 14px;
+}

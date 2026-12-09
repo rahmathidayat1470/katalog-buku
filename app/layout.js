@@ -2,6 +2,9 @@
 import Link from "next/link";
 import "./globals.css";
 
+// Halaman selalu dibuat ulang setiap dibuka, agar data dari MySQL selalu terbaru.
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Katalog Buku",
 };
