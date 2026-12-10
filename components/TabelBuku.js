@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
+import TombolHapus from "@/components/TombolHapus";
+import { hapusBuku } from "@/app/buku/actions";
 
 export default function TabelBuku({ daftarBuku }) {
   const [kata, setKata] = useState("");
@@ -28,7 +30,9 @@ export default function TabelBuku({ daftarBuku }) {
             <th>Penulis</th>
             <th>Tahun</th>
             <th className="angka">Harga</th>
+            <th className="angka">Stok</th>
             <th>Kategori</th>
+            <th>Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -40,7 +44,23 @@ export default function TabelBuku({ daftarBuku }) {
               <td>{buku.penulis}</td>
               <td>{buku.tahun}</td>
               <td className="angka">{formatRupiah(buku.harga)}</td>
+              <td className="angka">{buku.stok}</td>
               <td>{buku.nama_kategori}</td>
+              <td>
+                <div className="aksi">
+                  <Link
+                    href={`/buku/${buku.id}/ubah`}
+                    className="tombol tombol-abu"
+                  >
+                    Ubah
+                  </Link>
+                  <TombolHapus
+                    id={buku.id}
+                    nama={buku.judul}
+                    aksiHapus={hapusBuku}
+                  />
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>

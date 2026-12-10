@@ -1,6 +1,8 @@
-// app/kategori/page.js — daftar kategori (READ), dibaca dari MySQL
+// app/kategori/page.js — daftar kategori (READ) + tombol Ubah dan Hapus
 import Link from "next/link";
 import db from "@/lib/db";
+import TombolHapus from "@/components/TombolHapus";
+import { hapusKategori } from "./actions";
 
 export default async function HalamanKategori() {
   // LEFT JOIN + COUNT: hitung jumlah buku di setiap kategori (kategori tanpa buku tetap tampil)
@@ -14,13 +16,20 @@ export default async function HalamanKategori() {
 
   return (
     <div>
-      <h1>Daftar Kategori</h1>
+      <div className="atas-tabel">
+        <h1>Daftar Kategori</h1>
+        <Link href="/kategori/tambah" className="tombol">
+          + Tambah Kategori
+        </Link>
+      </div>
+
       <table>
         <thead>
           <tr>
             <th>No</th>
             <th>Nama Kategori</th>
             <th className="angka">Jumlah Buku</th>
+            <th>Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -31,10 +40,26 @@ export default async function HalamanKategori() {
                 <Link href={`/kategori/${kategori.id}`}>{kategori.nama}</Link>
               </td>
               <td className="angka">{kategori.jumlah_buku}</td>
+              <td>
+                <div className="aksi">
+                  <Link
+                    href={`/kategori/${kategori.id}/ubah`}
+                    className="tombol tombol-abu"
+                  >
+                    Ubah
+                  </Link>
+                  <TombolHapus
+                    id={kategori.id}
+                    nama={kategori.nama}
+                    aksiHapus={hapusKategori}
+                  />
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
+      <p>Total: {daftarKategori.length} kategori</p>
     </div>
   );
 }

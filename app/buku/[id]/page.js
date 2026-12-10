@@ -37,12 +37,19 @@ export default async function HalamanDetailBuku({ params }) {
             <td>{formatRupiah(buku.harga)}</td>
           </tr>
           <tr>
+            <th>Stok</th>
+            <td>{buku.stok}</td>
+          </tr>
+          <tr>
             <th>Kategori</th>
             <td>{buku.nama_kategori}</td>
           </tr>
         </tbody>
       </table>
-      <p>
+      <p className="aksi">
+        <Link href={`/buku/${buku.id}/ubah`} className="tombol">
+          Ubah
+        </Link>
         <Link href="/buku">← Kembali ke daftar buku</Link>
       </p>
     </div>

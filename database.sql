@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS buku (
   penulis VARCHAR(100) NOT NULL,
   tahun INT NOT NULL,
   harga DECIMAL(10,2) NOT NULL,
+  stok INT NOT NULL DEFAULT 0,
   kategori_id INT NOT NULL,
   PRIMARY KEY (id),
   KEY kategori_id (kategori_id),
