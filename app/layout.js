@@ -19,6 +19,7 @@ export default function RootLayout({ children }) {
           </Link>
           <Link href="/buku">Buku</Link>
           <Link href="/kategori">Kategori</Link>
+          <Link href="/statistik">Statistik</Link>
           <Link href="/tentang">Tentang</Link>
         </nav>
         <main className="isi">{children}</main>

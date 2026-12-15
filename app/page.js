@@ -19,10 +19,15 @@ export default function Beranda() {
           alamat="/kategori"
         />
         <KartuMenu
+          judul="Statistik"
+          keterangan="Lihat statistik buku dan kategori."
+          alamat="/statistik"
+        />
+        {/* <KartuMenu
           judul="Tentang"
           keterangan="Kenali aplikasi ini."
           alamat="/tentang"
-        />
+        /> */}
       </div>
     </div>
   );
