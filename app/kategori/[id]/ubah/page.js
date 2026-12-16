@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import db from "@/lib/db";
 import FormKategori from "@/components/FormKategori";
 
+// Mengambil data kategori berdasarkan ID agar pengguna dapat mengedit nama kategori yang sudah ada.
 export default async function HalamanUbahKategori({ params }) {
   const { id } = await params;
 

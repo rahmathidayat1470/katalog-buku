@@ -1,6 +1,7 @@
 // app/page.js — halaman beranda (alamat: /)
 import KartuMenu from "@/components/KartuMenu";
 
+// Halaman beranda yang berfungsi sebagai pintu masuk utama menuju fitur pengelolaan buku, kategori, dan statistik.
 export default function Beranda() {
   return (
     <div>
@@ -18,11 +19,11 @@ export default function Beranda() {
           keterangan="Kelola kategori buku."
           alamat="/kategori"
         />
-        <KartuMenu
+        {/* <KartuMenu
           judul="Statistik"
           keterangan="Lihat statistik buku dan kategori."
           alamat="/statistik"
-        />
+        /> */}
         {/* <KartuMenu
           judul="Tentang"
           keterangan="Kenali aplikasi ini."

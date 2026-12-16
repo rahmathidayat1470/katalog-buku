@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { simpanKategori } from "@/app/kategori/actions";
 
+// Mengelola pengiriman formulir tambah/ubah kategori ke server serta menampilkan umpan balik status dan pesan kesalahan.
 // kategori kosong (undefined) = form tambah; kategori berisi = form ubah
 export default function FormKategori({ kategori }) {
   // state        = nilai yang dikembalikan simpanKategori, misalnya { galat: "...", nama: "..." }

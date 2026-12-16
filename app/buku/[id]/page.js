@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import db from "@/lib/db";
 import { formatRupiah } from "@/lib/format";
 
+// Menampilkan informasi lengkap satu buku berdasarkan ID di URL agar pengguna dapat melihat rincian sebelum mengubahnya.
 export default async function HalamanDetailBuku({ params }) {
   const { id } = await params; // dari alamat /buku/3 -> id = "3" (teks)
 

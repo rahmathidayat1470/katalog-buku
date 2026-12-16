@@ -1,3 +1,4 @@
+// eslint.config.mjs — mengatur aturan pemeriksaan kualitas kode ESLint pada proyek Next.js
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";

@@ -2,6 +2,7 @@
 import db from "@/lib/db";
 import FormBuku from "@/components/FormBuku";
 
+// Menyiapkan halaman tambah buku dengan mengambil daftar kategori dari database untuk pilihan dropdown pada formulir.
 export default async function HalamanTambahBuku() {
   // Isi combobox: semua kategori dari database
   const [daftarKategori] = await db.query(

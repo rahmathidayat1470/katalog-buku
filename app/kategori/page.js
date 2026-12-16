@@ -4,6 +4,7 @@ import db from "@/lib/db";
 import TombolHapus from "@/components/TombolHapus";
 import { hapusKategori } from "./actions";
 
+// Menampilkan seluruh kategori beserta jumlah buku di tiap kategori agar pengguna dapat mengelola dan memantau isinya.
 export default async function HalamanKategori() {
   // LEFT JOIN + COUNT: hitung jumlah buku di setiap kategori (kategori tanpa buku tetap tampil)
   const [daftarKategori] = await db.query(`

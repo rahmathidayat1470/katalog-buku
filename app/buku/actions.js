@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import db from "@/lib/db";
 
+// Memvalidasi seluruh input formulir lalu menyimpan data buku baru atau memperbarui buku yang sudah ada di database.
 // Dipakai form tambah DAN form ubah buku
 export async function simpanBuku(stateSebelumnya, formData) {
   // 1. Ambil isian form. Semua isian form selalu berupa TEKS.
@@ -61,7 +62,7 @@ export async function simpanBuku(stateSebelumnya, formData) {
     return { galat, nilai };
   }
 
-  // 3. Simpan ke database
+  // 3. Simpan ke database: bedakan antara pembaruan data lama (jika id ada) dan penambahan data baru.
   const data = [nilai.judul, nilai.penulis, tahun, harga, stok, nilai.kategori_id];
   try {
     if (nilai.id) {
@@ -92,6 +93,7 @@ export async function simpanBuku(stateSebelumnya, formData) {
   redirect("/buku");
 }
 
+// Menghapus satu data buku berdasarkan ID, lalu menyegarkan cache halaman daftar buku dan kategori agar data tetap sinkron.
 export async function hapusBuku(stateSebelumnya, formData) {
   const id = formData.get("id");
   await db.query("DELETE FROM buku WHERE id = ?", [id]);

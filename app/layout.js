@@ -9,6 +9,7 @@ export const metadata = {
   title: "Katalog Buku",
 };
 
+// Kerangka utama yang membungkus seluruh halaman agar bilah navigasi selalu tampil konsisten di setiap rute.
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
@@ -23,6 +24,7 @@ export default function RootLayout({ children }) {
           <Link href="/tentang">Tentang</Link>
         </nav>
         <main className="isi">{children}</main>
+
       </body>
     </html>
   );

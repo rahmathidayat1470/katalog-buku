@@ -6,9 +6,11 @@ import { formatRupiah } from "@/lib/format";
 import TombolHapus from "@/components/TombolHapus";
 import { hapusBuku } from "@/app/buku/actions";
 
+// Menampilkan daftar buku dalam bentuk tabel interaktif dengan fitur pencarian judul langsung di sisi browser.
 export default function TabelBuku({ daftarBuku }) {
   const [kata, setKata] = useState("");
 
+  // Saring daftar buku secara langsung sesuai kata kunci pencarian tanpa perlu memuat ulang halaman.
   // hasil tidak perlu disimpan di state: cukup dihitung ulang dari daftarBuku dan kata
   const hasil = daftarBuku.filter((buku) =>
     buku.judul.toLowerCase().includes(kata.toLowerCase())

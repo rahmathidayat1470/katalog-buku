@@ -3,7 +3,9 @@ import Link from "next/link";
 import db from "@/lib/db";
 import { formatRupiah } from "@/lib/format";
 
+// Menghitung dan menampilkan ringkasan inventaris buku serta distribusi jumlah buku dan stok per kategori dari database.
 export default async function HalamanStatistik() {
+  // Hitung metrik agregat seluruh buku; COALESCE memastikan hasil tetap 0 jika tabel buku masih kosong.
   const [[ringkasan]] = await db.query(`
     SELECT
       COUNT(*) AS total_buku,
@@ -13,6 +15,7 @@ export default async function HalamanStatistik() {
     FROM buku
   `);
 
+  // Kelompokkan buku berdasarkan kategori agar kategori yang belum memiliki buku tetap muncul dengan nilai 0.
   const [perKategori] = await db.query(`
     SELECT
       kategori.id,

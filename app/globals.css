@@ -1,8 +1,10 @@
-/* app/globals.css — gaya dasar untuk seluruh halaman (CSS biasa) */
+
+/* Mengatur semua elemen agar ukuran padding dan border masuk dalam ukuran elemen */
 * {
   box-sizing: border-box;
 }
 
+/* Mengatur tampilan dasar halaman seperti jarak, jenis huruf, warna latar, dan warna teks */
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -10,43 +12,47 @@ body {
   color: #1f2933;
 }
 
-/* ---------- menu atas ---------- */
+/* Mengatur menu navigasi bagian atas agar tersusun sejajar dan memiliki warna biru */
 .menu {
   display: flex;
   gap: 20px;
   align-items: center;
   padding: 14px 32px;
-  background: #1e3a5f;
+  background: #a53509;
 }
 
+/* Mengatur warna tulisan tautan pada menu menjadi putih tanpa garis bawah */
 .menu a {
   color: white;
   text-decoration: none;
 }
 
+/* Membuat logo lebih tebal, lebih besar, dan berada di sebelah kiri menu */
 .menu .logo {
   font-weight: bold;
   font-size: 18px;
   margin-right: auto;
 }
 
-/* ---------- isi halaman ---------- */
+/* Mengatur area konten utama agar berada di tengah dan tidak terlalu lebar */
 .isi {
   max-width: 900px;
   margin: 24px auto;
   padding: 0 16px;
 }
 
+/* Menghilangkan jarak atas pada judul utama */
 h1 {
   margin-top: 0;
 }
 
-/* ---------- kartu menu di beranda ---------- */
+/* Menyusun kartu menu secara berjajar dengan jarak antar kartu */
 .daftar-kartu {
   display: flex;
   gap: 16px;
 }
 
+/* Mengatur tampilan kartu agar memiliki latar putih, garis tepi, dan sudut membulat */
 .kartu {
   flex: 1;
   display: block;
@@ -58,17 +64,19 @@ h1 {
   text-decoration: none;
 }
 
+/* Mengubah warna garis tepi kartu menjadi biru ketika kursor diarahkan ke kartu */
 .kartu:hover {
-  border-color: #0561da;
+  border-color: #020407;
 }
 
-/* ---------- tabel ---------- */
+/* Membuat tabel memenuhi lebar wadah dan menggabungkan garis antar sel */
 table {
   width: 100%;
   border-collapse: collapse;
   background: white;
 }
 
+/* Memberikan jarak dalam sel tabel, garis bawah, dan meratakan teks ke kiri */
 th,
 td {
   padding: 10px;
@@ -76,31 +84,35 @@ td {
   text-align: left;
 }
 
+/* Memberikan warna latar abu-abu kebiruan pada bagian judul kolom tabel */
 th {
   background: #e4ebf2;
 }
 
+/* Membuat angka di dalam tabel rata kanan agar lebih mudah dibaca */
 .angka {
   text-align: right;
 }
 
-/* ---------- tombol dan tautan aksi ---------- */
+/* Mengatur tombol utama agar memiliki jarak dalam, warna biru, dan sudut membulat */
 .tombol {
   display: inline-block;
   padding: 8px 14px;
   border: none;
   border-radius: 6px;
-  background: #1e3a5f;
-  color: white;
+  background: #831585;
+  color: rgb(247, 247, 247);
   font-size: 14px;
   text-decoration: none;
   cursor: pointer;
 }
 
+/* Memberikan warna biru gelap pada tombol abu-abu */
 .tombol-abu {
-  background: #001037;
+  background: #556401;
 }
 
+/* Mengatur judul dan tombol di atas tabel agar berada di sisi berlawanan */
 .atas-tabel {
   display: flex;
   justify-content: space-between;
@@ -108,11 +120,12 @@ th {
   margin-bottom: 12px;
 }
 
+/* Menghilangkan margin judul agar posisinya sejajar dengan tombol */
 .atas-tabel h1 {
   margin: 0;
 }
 
-/* ---------- kotak pencarian ---------- */
+/* Mengatur kotak pencarian agar memenuhi lebar wadah dan memiliki garis tepi */
 .cari {
   width: 100%;
   padding: 8px;
@@ -122,17 +135,19 @@ th {
   font-size: 14px;
 }
 
+/* Memberikan warna merah pada tombol yang digunakan untuk menghapus data */
 .tombol-merah {
   background: #c53030;
 }
 
+/* Menyusun tombol aksi secara berjajar dengan jarak dan posisi tengah */
 .aksi {
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
-/* ---------- form ---------- */
+/* Menyusun elemen formulir secara vertikal dengan jarak dan lebar maksimal 480 piksel */
 .form {
   display: flex;
   flex-direction: column;
@@ -144,11 +159,13 @@ th {
   border-radius: 8px;
 }
 
+/* Memberikan jarak atas dan membuat tulisan label formulir menjadi tebal */
 .form label {
   margin-top: 8px;
   font-weight: bold;
 }
 
+/* Mengatur jarak dalam, garis tepi, sudut, dan ukuran huruf pada input serta pilihan formulir */
 .form input,
 .form select {
   padding: 8px;
@@ -157,29 +174,33 @@ th {
   font-size: 14px;
 }
 
+/* Menyusun tombol pada formulir secara berjajar dan memberikan jarak dari elemen sebelumnya */
 .form .tombol-form {
   display: flex;
   gap: 8px;
   margin-top: 16px;
 }
 
+/* Mengatur pesan kesalahan agar berwarna merah dan berukuran kecil */
 .galat {
   margin: 0;
   color: #c53030;
   font-size: 14px;
 }
 
-/* ---------- statistik ---------- */
+/* Memberikan jarak bawah dan mengizinkan kartu statistik turun ke baris berikutnya */
 .kartu-statistik {
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
+/* Mengatur tulisan label pada kartu statistik agar berukuran kecil dan berwarna abu-abu */
 .label-kartu {
   font-size: 13px;
   color: #52606d;
 }
 
+/* Membuat angka statistik lebih besar, tebal, dan berwarna biru */
 .angka-kartu {
   margin: 8px 0 0;
   font-size: 20px;

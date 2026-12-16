@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { simpanBuku } from "@/app/buku/actions";
 
+// Mengelola formulir tambah dan ubah buku di browser, menjaga isian pengguna saat validasi gagal, serta menampilkan pesan galat per kolom.
 // daftarKategori dikirim dari halaman (Server Component) yang membacanya dari MySQL
 // buku kosong = form tambah; buku berisi = form ubah
 export default function FormBuku({ daftarKategori, buku }) {

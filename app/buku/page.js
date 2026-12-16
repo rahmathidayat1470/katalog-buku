@@ -3,6 +3,7 @@ import Link from "next/link";
 import db from "@/lib/db";
 import TabelBuku from "@/components/TabelBuku";
 
+// Mengambil seluruh data buku beserta nama kategorinya dari database di server, lalu meneruskannya ke tabel interaktif.
 export default async function HalamanBuku() {
   // JOIN: ambil nama kategori dari tabel kategori berdasarkan kategori_id
   const [daftarBuku] = await db.query(`

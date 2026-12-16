@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import db from "@/lib/db";
 
+// Memvalidasi nama kategori agar tidak kosong, memenuhi panjang karakter, dan unik sebelum disimpan ke database.
 // Dipakai form tambah DAN form ubah. Bedanya: saat ubah, form mengirim id.
 export async function simpanKategori(stateSebelumnya, formData) {
   const id = formData.get("id"); // "" saat tambah, "3" saat ubah kategori id 3
@@ -41,6 +42,7 @@ export async function simpanKategori(stateSebelumnya, formData) {
   redirect("/kategori");
 }
 
+// Menghapus kategori berdasarkan ID dengan perlindungan agar kategori yang masih memiliki buku tidak terhapus.
 export async function hapusKategori(stateSebelumnya, formData) {
   const id = formData.get("id");
 
